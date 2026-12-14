@@ -66,6 +66,8 @@ jobs:
             # ECS 上不一定登录过 ACR，每次部署前显式登录
             echo "${{ secrets.ACR_PASS }}" | \
               docker login ${{ env.ACR_HOST }} -u "${{ secrets.ACR_USER }}" --password-stdin
-            docker compose --env-file .env.prod -f docker-compose.prod.yml pull
+            # 只拉业务镜像；db/minio 等第三方镜像用本地已有的，
+            # 避免 Docker Hub 加速节点不稳定导致整个部署失败
+            docker compose --env-file .env.prod -f docker-compose.prod.yml pull server agent web admin
             docker compose --env-file .env.prod -f docker-compose.prod.yml up -d --remove-orphans
             docker compose --env-file .env.prod -f docker-compose.prod.yml ps
