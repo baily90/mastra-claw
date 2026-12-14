@@ -10,3 +10,5 @@ dist/
 .DS_Store
 workspace/
 data/
+
+*.log

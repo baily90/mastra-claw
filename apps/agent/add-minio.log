@@ -1,9 +1,0 @@
-[WARN] The "pnpm" field in package.json is no longer read by pnpm. The following keys were ignored: "pnpm.onlyBuiltDependencies". See https://pnpm.io/settings for the new home of each setting.
-✓ Lockfile at ../../pnpm-lock.yaml passes supply-chain policies (verified 2h ago)
-Agent skills awaiting approval: @mastra/core.
-Run "pnpm approve" to review them.
-
-dependencies:
-+ minio 8.0.7
-
-Done in 336ms using pnpm v12.18.0
