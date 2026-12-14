@@ -1,0 +1,5 @@
+-- 条数配额 → token 配额
+ALTER TABLE "User" DROP COLUMN "dailyLimit";
+ALTER TABLE "User" DROP COLUMN "usedToday";
+ALTER TABLE "User" ADD COLUMN "dailyTokenLimit" INTEGER NOT NULL DEFAULT 5000;
+ALTER TABLE "User" ADD COLUMN "usedTokensToday" INTEGER NOT NULL DEFAULT 0;

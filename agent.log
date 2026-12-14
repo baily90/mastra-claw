@@ -1,0 +1,91 @@
+$ mastra dev
+◐ Preparing development environment...
+✓ Initial bundle complete
+◇ Starting Mastra dev server...
+✓ Mastra dev server started
+
+ mastra  1.41.0 ready in 638 ms
+
+│ Studio: http://localhost:4111
+│ API:    http://localhost:4111/api
+│ Deploy: mastra deploy
+
+◯ watching for file changes...
+[mastra/auth-ee] Mastra Enterprise features are enabled for local development, but no valid MASTRA_LICENSE_KEY is configured. These features will be disabled in production without a valid license. Contact us to get a production license: https://mastra.ai/contact
+◐ Bundling...
+✓ Bundle complete
+◐ [Mastra Dev] - Bundling finished, checking if restart is allowed...
+◐ Bundling...
+◐ [Mastra Dev] - ✅ Restarting server...
+↻ Restarting server...
+Shutting down Mastra server { signal: 'SIGINT' }
+Mastra shutdown completed
+◇ Starting Mastra dev server...
+✓ Mastra dev server started
+
+ mastra  1.41.0 ready in 877 ms
+
+│ Studio: http://localhost:4111
+│ API:    http://localhost:4111/api
+│ Deploy: mastra deploy
+
+◯ watching for file changes...
+✓ Bundle complete
+◐ [Mastra Dev] - Bundling finished, checking if restart is allowed...
+◐ [Mastra Dev] - ✅ Restarting server...
+↻ Restarting server...
+Shutting down Mastra server { signal: 'SIGINT' }
+Mastra shutdown completed
+◇ Starting Mastra dev server...
+✓ Mastra dev server started
+
+ mastra  1.41.0 ready in 577 ms
+
+│ Studio: http://localhost:4111
+│ API:    http://localhost:4111/api
+│ Deploy: mastra deploy
+
+◯ watching for file changes...
+[mastra/auth-ee] Mastra Enterprise features are enabled for local development, but no valid MASTRA_LICENSE_KEY is configured. These features will be disabled in production without a valid license. Contact us to get a production license: https://mastra.ai/contact
+◐ Bundling...
+✓ Bundle complete
+◐ [Mastra Dev] - Bundling finished, checking if restart is allowed...
+◐ [Mastra Dev] - ✅ Restarting server...
+↻ Restarting server...
+Shutting down Mastra server { signal: 'SIGINT' }
+Mastra shutdown completed
+◇ Starting Mastra dev server...
+✓ Mastra dev server started
+
+ mastra  1.41.0 ready in 733 ms
+
+│ Studio: http://localhost:4111
+│ API:    http://localhost:4111/api
+│ Deploy: mastra deploy
+
+◯ watching for file changes...
+[mastra/auth-ee] Mastra Enterprise features are enabled for local development, but no valid MASTRA_LICENSE_KEY is configured. These features will be disabled in production without a valid license. Contact us to get a production license: https://mastra.ai/contact
+◐ Bundling...
+✓ Bundle complete
+◐ [Mastra Dev] - Bundling finished, checking if restart is allowed...
+◐ [Mastra Dev] - ✅ Restarting server...
+↻ Restarting server...
+Shutting down Mastra server { signal: 'SIGINT' }
+Mastra shutdown completed
+◇ Starting Mastra dev server...
+✓ Mastra dev server started
+
+ mastra  1.41.0 ready in 752 ms
+
+│ Studio: http://localhost:4111
+│ API:    http://localhost:4111/api
+│ Deploy: mastra deploy
+
+◯ watching for file changes...
+[mastra/auth-ee] Mastra Enterprise features are enabled for local development, but no valid MASTRA_LICENSE_KEY is configured. These features will be disabled in production without a valid license. Contact us to get a production license: https://mastra.ai/contact
+[ELIFECYCLE] Command failed with signal SIGTERM.
+Error: ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL
+
+  × "pnpm recursive run" failed in /Users/zhangyanlong/workspace/baily/mastra-
+  │ claw/apps/agent
+

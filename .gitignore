@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+.env.prod
+*.db
+*.db-shm
+*.db-wal
+*.duckdb
+.mastra/
+.DS_Store
+workspace/
+data/

@@ -1,0 +1,13 @@
+**/node_modules
+**/dist
+**/.mastra
+**/*.tsbuildinfo
+**/*.log
+# agent 的工作目录是运行时数据（用户文件、生成的代码），不进镜像
+apps/agent/workspace
+.git
+.gitignore
+**/.env
+**/.env.*
+docker-compose*.yml
+.DS_Store

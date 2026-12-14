@@ -1,0 +1,46 @@
+Scope: all 4 workspace projects
+Downloading mastra@1.41.0: 0.00 B/8.87 MB
+Update available! 12.18.0 → 12.26.0.
+Changelog: https://pnpm.io/v/12.26.0
+To update, run: curl -fsSL https://get.pnpm.io/install.sh | sh -
+Progress: resolved 0, reused 82, downloaded 146, added 0
+Downloading @mastra/core@1.87.0: 0.00 B/9.72 MB
+Progress: resolved 0, reused 155, downloaded 229, added 0
+Downloading @mastra/core@1.87.0: 3.11 MB/9.72 MB
+Downloading @mastra/core@1.87.0: 7.72 MB/9.72 MB
+Progress: resolved 0, reused 155, downloaded 234, added 0
+Progress: resolved 0, reused 156, downloaded 234, added 0
+Progress: resolved 0, reused 317, downloaded 256, added 0
+Progress: resolved 0, reused 317, downloaded 258, added 0
+Progress: resolved 0, reused 318, downloaded 258, added 0
+[WARN] Request took 10066ms: https://registry.npmmirror.com/@prisma%2Fclient
+Progress: resolved 0, reused 332, downloaded 258, added 0
+Progress: resolved 0, reused 341, downloaded 260, added 0
+Progress: resolved 0, reused 342, downloaded 260, added 0
+Progress: resolved 0, reused 343, downloaded 260, added 0
+Progress: resolved 0, reused 345, downloaded 260, added 0
+Downloading @typescript/typescript-darwin-arm64@7.0.2: 0.00 B/9.27 MB
+Downloading @oxlint/binding-darwin-arm64@1.96.0: 0.00 B/6.04 MB
+Progress: resolved 0, reused 378, downloaded 276, added 0
+Downloading @rolldown/binding-darwin-arm64@1.3.4: 0.00 B/8.58 MB
+Progress: resolved 0, reused 378, downloaded 284, added 0
+Progress: resolved 0, reused 379, downloaded 284, added 0
+Packages are cloned from the content-addressable store to the virtual store.
+  Content-addressable store is at: /Users/zhangyanlong/Library/pnpm/store/v11
+  Virtual store is at:             node_modules/.pnpm
+Progress: resolved 361, reused 379, downloaded 285, added 358
+Progress: resolved 651, reused 379, downloaded 285, added 648
+Packages: +664
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 664, reused 379, downloaded 285, added 664, done
+Agent skills awaiting approval: @mastra/core.
+Run "pnpm approve" to review them.
+[WARN] Issues with peer dependencies found. Run "pnpm peers check" to list them.
+Error: ERR_PNPM_IGNORED_BUILDS
+
+  × installing dependencies
+  ╰─▶ Ignored build scripts: @prisma/client@6.19.3, @prisma/engines@6.19.3,
+      esbuild@0.28.2, prisma@6.19.3
+  help: Run "pnpm approve-builds" to pick which dependencies should be allowed
+        to run scripts.
+

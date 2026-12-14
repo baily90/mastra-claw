@@ -1,0 +1,37 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String   @id @default(cuid())
+  email         String   @unique
+  passwordHash  String
+  name          String?
+  plan            String   @default("free") // free | pro
+  dailyTokenLimit Int      @default(5000)   // 每日 token 额度
+  usedTokensToday Int      @default(0)      // 今日已用 token
+  quotaDate     String   @default("")     // 配额归属日期 YYYY-MM-DD，跨天重置
+  banned        Boolean  @default(false)  // 是否封禁
+  isWhitelisted Boolean  @default(false)  // 白名单（免配额）
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Setting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}
+
+model Admin {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}

@@ -1,0 +1,133 @@
+# 生产编排：PostgreSQL(pgvector) + MinIO + agent/server/web/admin
+# 镜像由 CI（GitHub Actions）构建后 push 到 ACR，这里只 pull、不 build。
+# 运行：cd /srv/mastra-claw && export IMAGE_TAG=<gitSHA> && \
+#       docker compose --env-file .env.prod -f docker-compose.prod.yml up -d
+
+services:
+  # 一次性迁移：server 启动前先跑 prisma migrate deploy
+  migrate:
+    image: ${REGISTRY}/mastra-server:${IMAGE_TAG:-latest}
+    command: npx prisma migrate deploy
+    env_file: .env.prod
+    restart: 'no'
+    depends_on:
+      db:
+        condition: service_healthy
+
+  agent:
+    image: ${REGISTRY}/mastra-agent:${IMAGE_TAG:-latest}
+    restart: unless-stopped
+    env_file: .env.prod
+    environment:
+      NODE_ENV: production
+      PORT: 4111
+      # 容器内访问业务后端走服务名（配额校验中间件用）
+      SERVER_URL: http://server:3001
+      # 生产没有本地代理，留空即禁用（不设的话默认 127.0.0.1:7892 会全部超时）
+      CLAW_PROXY: ''
+      # 留空 = 用镜像里装的 Playwright Chromium（不依赖 Google Chrome）
+      CLAW_BROWSER_CHANNEL: ''
+    volumes:
+      # agent 的文件/命令工作目录，必须持久化
+      - agent-workspace:/app/apps/agent/workspace
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "const s=require('net').connect(4111,'127.0.0.1');s.on('connect',()=>process.exit(0));s.on('error',()=>process.exit(1));setTimeout(()=>process.exit(1),3000)",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  server:
+    image: ${REGISTRY}/mastra-server:${IMAGE_TAG:-latest}
+    restart: unless-stopped
+    env_file: .env.prod
+    environment:
+      NODE_ENV: production
+      PORT: 3001
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      db:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "const s=require('net').connect(3001,'127.0.0.1');s.on('connect',()=>process.exit(0));s.on('error',()=>process.exit(1));setTimeout(()=>process.exit(1),3000)",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  web:
+    image: ${REGISTRY}/mastra-web:${IMAGE_TAG:-latest}
+    restart: unless-stopped
+    ports:
+      # 只绑回环地址，由宿主 nginx 统一做 HTTPS 入口
+      - '127.0.0.1:${WEB_PORT:-8082}:80'
+    depends_on:
+      - agent
+      - server
+
+  admin:
+    image: ${REGISTRY}/mastra-admin:${IMAGE_TAG:-latest}
+    restart: unless-stopped
+    ports:
+      - '127.0.0.1:${ADMIN_PORT:-8083}:80'
+    depends_on:
+      - server
+
+  db:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-mastra}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-mastra}
+      POSTGRES_DB: ${POSTGRES_DB:-mastra_claw}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # 首次初始化数据卷时执行：额外创建 mastra_agent 库
+      - ./deploy/postgres-init.sql:/docker-entrypoint-initdb.d/01-create-agent-db.sql:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  minio:
+    image: cgr.dev/chainguard/minio:latest
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ACCESS_KEY:-mastra}
+      MINIO_ROOT_PASSWORD: ${MINIO_SECRET_KEY:-mastra-secret}
+    ports:
+      # 只绑回环地址：浏览器经 nginx 的 storage 域名访问，控制台走 SSH 隧道
+      - '127.0.0.1:${MINIO_HOST_PORT:-9002}:9000'
+      - '127.0.0.1:${MINIO_CONSOLE_HOST_PORT:-9003}:9001'
+    volumes:
+      - miniodata:/data
+    healthcheck:
+      test: ['CMD', 'mc', 'ready', 'local']
+      interval: 10s
+      timeout: 10s
+      retries: 5
+
+volumes:
+  pgdata:
+  miniodata:
+  agent-workspace:

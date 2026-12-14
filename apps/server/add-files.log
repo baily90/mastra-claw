@@ -1,0 +1,12 @@
+[WARN] The "pnpm" field in package.json is no longer read by pnpm. The following keys were ignored: "pnpm.onlyBuiltDependencies". See https://pnpm.io/settings for the new home of each setting.
+✓ Lockfile at ../../pnpm-lock.yaml passes supply-chain policies (verified 304ms ago)
+../..                                    | Progress: resolved 2, reused 215, downloaded 2, added 2, done
+Agent skills awaiting approval: @mastra/core.
+Run "pnpm approve" to review them.
+[WARN] Issues with peer dependencies found. Run "pnpm peers check" to list them.
+
+devDependencies:
++ @types/multer 2.3.0
++ @types/pdf-parse 1.1.5
+
+Done in 680ms using pnpm v12.18.0

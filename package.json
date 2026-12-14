@@ -1,0 +1,21 @@
+{
+  "name": "mastra-claw",
+  "private": true,
+  "packageManager": "pnpm@12.18.0",
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "@prisma/client",
+      "@prisma/engines",
+      "prisma",
+      "esbuild",
+      "fsevents"
+    ]
+  },
+  "scripts": {
+    "dev": "pnpm -r --parallel dev",
+    "dev:agent": "pnpm --filter agent dev",
+    "dev:server": "pnpm --filter server dev",
+    "dev:web": "pnpm --filter web dev",
+    "dev:admin": "pnpm --filter admin dev"
+  }
+}

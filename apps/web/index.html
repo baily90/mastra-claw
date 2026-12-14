@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>web</title>
+    <script>
+      // 防主题闪烁（FOUC）：在首帧渲染前同步读取主题并挂到 <html> 上，
+      // 让 CSS 一开始就按正确主题渲染，避免「先黑一下再变白」。
+      ;(function () {
+        try {
+          document.documentElement.setAttribute('data-theme', localStorage.getItem('theme') || 'dark')
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'dark')
+        }
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
