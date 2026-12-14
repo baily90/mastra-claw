@@ -8,10 +8,10 @@ on:
     branches: [main]
   workflow_dispatch:
 
-# 同一时间只允许一个部署，避免两个 commit 交叉 up
+# 同一时间只允许一个部署；新提交会取消仍在跑的旧任务（避免卡住的 runner 阻塞发布）
 concurrency:
   group: deploy-production
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 env:
   # ACR 个人版专属地址（host），如 crpi-csvbaxkcha7nlevp.cn-shanghai.personal.cr.aliyuncs.com
@@ -23,6 +23,8 @@ env:
 jobs:
   build:
     runs-on: ubuntu-latest
+    # 防止某个镜像推送卡死占住 workflow 数小时
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
