@@ -33,9 +33,6 @@ jobs:
       - name: 检出代码
         uses: actions/checkout@v4
 
-      - name: 启用 Buildx（GHA 层缓存）
-        uses: docker/setup-buildx-action@v3
-
       - name: 登录 ACR
         uses: docker/login-action@v3
         with:
@@ -43,21 +40,13 @@ jobs:
           username: ${{ secrets.ACR_USER }}
           password: ${{ secrets.ACR_PASS }}
 
-      # 各 Dockerfile 自带 pnpm install + build
+      # 用普通 docker build/push（与 mall 项目一致）。
+      # buildx + GHA cache 在这台 ACR 上会卡死或产生不兼容的 OCI manifest。
       - name: 构建并推送 ${{ matrix.app }}
-        uses: docker/build-push-action@v6
-        with:
-          context: .
-          file: apps/${{ matrix.app }}/Dockerfile
-          push: true
-          # 阿里云 ACR 不接受 Buildx 默认附加的 OCI attestation manifest
-          # （application/vnd.oci.empty.v1+json），必须关掉 provenance/SBOM
-          provenance: false
-          sbom: false
-          tags: ${{ env.REGISTRY }}/mastra-${{ matrix.app }}:${{ env.IMAGE_TAG }}
-          # 每个 app 独立 scope，互不覆盖
-          cache-from: type=gha,scope=${{ matrix.app }}
-          cache-to: type=gha,mode=max,scope=${{ matrix.app }}
+        run: |
+          docker build -f apps/${{ matrix.app }}/Dockerfile \
+            -t ${{ env.REGISTRY }}/mastra-${{ matrix.app }}:${{ env.IMAGE_TAG }} .
+          docker push ${{ env.REGISTRY }}/mastra-${{ matrix.app }}:${{ env.IMAGE_TAG }}
 
   deploy:
     needs: build
