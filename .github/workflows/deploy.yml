@@ -23,8 +23,8 @@ env:
 jobs:
   build:
     runs-on: ubuntu-latest
-    # 防止某个镜像推送卡死占住 workflow 数小时
-    timeout-minutes: 45
+    # 构建/推送带超时重试，这里再兜底防止 runner 挂死
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
@@ -42,11 +42,17 @@ jobs:
 
       # 用普通 docker build/push（与 mall 项目一致）。
       # buildx + GHA cache 在这台 ACR 上会卡死或产生不兼容的 OCI manifest。
-      - name: 构建并推送 ${{ matrix.app }}
+      # 跨网络的构建/推送偶尔会挂起，各自限时并在失败后重试一次。
+      - name: 构建 ${{ matrix.app }}
         run: |
-          docker build -f apps/${{ matrix.app }}/Dockerfile \
+          timeout 1200 docker build -f apps/${{ matrix.app }}/Dockerfile \
             -t ${{ env.REGISTRY }}/mastra-${{ matrix.app }}:${{ env.IMAGE_TAG }} .
-          docker push ${{ env.REGISTRY }}/mastra-${{ matrix.app }}:${{ env.IMAGE_TAG }}
+
+      - name: 推送 ${{ matrix.app }}
+        run: |
+          timeout 900 docker push ${{ env.REGISTRY }}/mastra-${{ matrix.app }}:${{ env.IMAGE_TAG }} \
+            || (echo "push timed out/failed, retrying..."; \
+                timeout 900 docker push ${{ env.REGISTRY }}/mastra-${{ matrix.app }}:${{ env.IMAGE_TAG }})
 
   deploy:
     needs: build
